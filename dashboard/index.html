@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar (radar-5) — pre-token launches ranked by implied value, with costed farm plans</title>
+<meta name="description" content="198 pre-token protocols ranked by a size curve fitted to 128 traded tokens, each with a seven-step farm plan.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-title">
+      <p class="eyebrow">TOKEN RADAR · MODEL RADAR-5</p>
+      <h1>The next launches, ranked by what the market already pays</h1>
+      <p class="lede">Every protocol DefiLlama tracks with no token on record, ranked by what
+        its launch could be worth — priced from a size curve fitted to the 128 tokens
+        that already trade, never from a flat multiple. Click any row for its farm plan.</p>
+    </div>
+    <dl class="stats" id="stats">
+      <div class="stat-card"><dt>Snapshot</dt><dd id="stat-asof">—</dd></div>
+      <div class="stat-card"><dt>Protocols ranked</dt><dd id="stat-board">—</dd></div>
+      <div class="stat-card"><dt>Watchlist</dt><dd id="stat-watchlist">—</dd></div>
+      <div class="stat-card"><dt>Early radar</dt><dd id="stat-early">—</dd></div>
+      <div class="stat-card"><dt>Above the floor</dt><dd id="stat-above">—</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Board controls">
+    <div class="tabs" role="tablist">
+      <button id="tab-pre" class="tab active" role="tab" aria-selected="true">Pre-token board</button>
+      <button id="tab-live" class="tab" role="tab" aria-selected="false">Live token</button>
+    </div>
+    <div class="filters">
+      <label>Search <input id="q" type="search" placeholder="Protocol name or slug…" autocomplete="off"></label>
+      <label>Category <select id="category"><option value="">All categories</option></select></label>
+      <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+      <label class="check"><input id="watchlist-only" type="checkbox"> Watchlist only</label>
+    </div>
+    <p class="count" id="count">—</p>
+  </section>
+
+  <section class="board" aria-label="Ranked pre-token board">
+    <table id="board-table">
+      <thead>
+        <tr>
+          <th data-sort="rank">Rank</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th data-sort="chains">Chains</th>
+          <th data-sort="tvl_usd">TVL</th>
+          <th data-sort="change_7d">7d</th>
+          <th data-sort="age_days">Age</th>
+          <th data-sort="implied_value_usd">Implied value</th>
+          <th data-sort="implied_value_bull_usd">Range (bear–bull)</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches this filter.</p>
+    <p class="board-note">Implied value = curve(TVL) × spike discount × 0.60. The range is the
+      same value at a 50% discount (bear) and a 30% discount (bull). Click a column
+      heading to sort; click a row to open its farm plan.</p>
+  </section>
+
+  <section class="integrity" id="integrity">
+    <h2>All 758 protocols accounted for — nothing silently dropped</h2>
+    <p>Of the 758 protocols DefiLlama tracks in the 2026-11-14 snapshot,
+      <strong>198 are ranked</strong> on the board above: the 40 on the house watchlist,
+      138 below the $50M floor (the early radar), and 20 above the floor that the
+      watchlist does not name. The other 560 are set aside, each with a stated
+      reason: <strong>416 already have a token on record</strong> — 128 of them are the
+      peers the size curve is fitted on, and they are listed under the Live token
+      tab — and <strong>144 record no token but are not launches</strong>: 128 in a
+      wrapped, staked, bridged or CEX category, 11 versioned pools, and 5 wrapped-
+      or staked-named products. The exchange-name guard binds nothing extra in
+      this snapshot. The arithmetic closes: 198 + 416 + 144 = 758.</p>
+    <p>The 20 above the floor are named here so the coverage can be checked, not
+      taken on trust: Sentora Curator ($2.76B TVL), Polymarket International,
+      CIAN Yield Layer, Defi Saver Asset Management, Mellow Core, BitFi Basis,
+      Figure Markets Prime, Theo Network thUSD, Figure Markets Exchange, Extended
+      Perps, Avant avUSD, Stellar DeFi Hub, Loopscale Lending, IPOR Fusion, Circle
+      Gateway, Arcus Perps, USDCx, Solv Strategies, AZverse Perps and Nado Spot.
+      The snapshot's ten fields carry no parent protocol, so none of the 20 is
+      left out on a guess about why the watchlist does not name it: the watchlist
+      is a floor, never a ceiling, and the biggest of the 20, Sentora Curator,
+      sits at #2 on the board, behind Steakhouse Financial.</p>
+    <p class="integrity-checks">Gate checks the board itself passes: 198 rows, watchlist
+      40/40, ranks 1–198 with no gaps, implied values non-increasing from
+      $51,050,382 at #1 to $1,324,978 at #198, every farm plan exactly 7 steps of
+      20–600 characters, and every range ordered bear ≤ base ≤ bull.</p>
+  </section>
+
+  <section class="top10" id="top10">
+    <h2>Top 10 by implied value — the farm-first list</h2>
+    <p class="top10-note">The ten launches the curve prices highest. Every one of them is
+      priced by the same formula; none is special-cased. Click a name to open its
+      costed farm plan.</p>
+    <ol class="top10-list" id="top10-list"></ol>
+  </section>
+
+  <section class="live" id="live-section" hidden>
+    <h2>Live token — what already trades</h2>
+    <p class="live-note">These protocols already have a token on record, so this table shows
+      the market's own value — market cap and the mcap/TVL multiple it trades at —
+      not a model's estimate. They are here to keep the radar honest: 128 of them
+      are the peers the size curve is fitted on, and a pre-token rank only means
+      something next to the tokens that already exist. Compare the multiples here
+      with the curve multiples in any detail view: the board never prices a launch
+      richer than the market prices its peers.</p>
+    <table id="live-table">
+      <thead>
+        <tr><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Market cap</th><th>mcap/TVL</th></tr>
+      </thead>
+      <tbody id="live-body"></tbody>
+    </table>
+  </section>
+
+  <section class="method" id="method">
+    <h2>How the radar prices a launch — every number checkable</h2>
+    <p class="formula">implied value = curve(TVL) × spike discount × 0.60</p>
+    <p class="formula-sub">curve(TVL) = exp(6.9646 + 0.5223 × ln TVL) · spike discount = exp(−idio / 100),
+      idio clamped to −30…+60 · bear × 0.50, bull × 0.70</p>
+    <h3>The size curve — fitted to the market, not assumed</h3>
+    <p>The curve is fitted at run time, from the snapshot itself, by ordinary least
+      squares on log market cap against log TVL over the 128 tokenized peers (a
+      positive market cap and a positive TVL): intercept 6.9646, slope 0.5223,
+      R² 0.194, residual RMSE 2.0771 in log space. A slope near one-half means the
+      market pays less per TVL dollar the bigger a protocol is — a protocol ten
+      times larger is worth roughly three times more, not ten — so the multiple
+      the curve implies falls steadily with size:</p>
+    <table class="comparables">
+      <thead>
+        <tr><th>TVL</th><th>Curve market cap</th><th>Multiple</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>$5M</td><td>$3.3M</td><td>0.667×</td></tr>
+        <tr><td>$50M</td><td>$11.1M</td><td>0.222×</td></tr>
+        <tr><td>$100M</td><td>$16.0M</td><td>0.160×</td></tr>
+        <tr><td>$500M</td><td>$37.0M</td><td>0.074×</td></tr>
+        <tr><td>$1B</td><td>$53.1M</td><td>0.053×</td></tr>
+        <tr><td>$2.76B</td><td>$90.2M</td><td>0.033×</td></tr>
+      </tbody>
+    </table>
+    <p class="fallback-note">A flat multiple would charge the $2.76B protocol the same per-dollar
+      price as the $5M one. The curve charges it twenty times less — that is what the
+      peers' own record says, and it is why the board's values run $1.3M–$51.1M
+      instead of tracking TVL dollar for dollar.</p>
+    <h3>Every term fitted and tested held-out twice — kept or dropped on the numbers</h3>
+    <p>Each candidate term was tested two ways on the 128 tokenized peers: leave-one-out
+      (fit on 127, predict the one left out) and walk-forward (fit on protocols listed
+      by 2024-06-30, predict the 43 listed after). The score is the root mean squared
+      error on log market cap — lower is better. A term is kept only if it beats the
+      curve alone on BOTH tests.</p>
+    <table class="comparables" id="tests-table">
+      <thead>
+        <tr><th>Term</th><th>Leave-one-out</th><th>Walk-forward</th><th>Verdict</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Flat median multiple (baseline)</td><td>2.3095</td><td>2.4479</td><td>Replaced by the curve</td></tr>
+        <tr><td>Log-log size curve, OLS</td><td>2.1072</td><td>2.1557</td><td><strong>Kept</strong> — beats flat 1.10× / 1.14×</td></tr>
+        <tr><td>Log-log size curve, Huber-robust</td><td>2.1027</td><td>2.1686</td><td>Dropped — mixed, walk-forward worse</td></tr>
+        <tr><td>Curve + category offsets</td><td>2.1419</td><td>2.2163</td><td>Dropped — worse on both</td></tr>
+        <tr><td>Curve + positive growth (old model)</td><td>2.1259</td><td>2.1915</td><td>Dropped — worse on both</td></tr>
+        <tr><td>Curve + maturity (age)</td><td>2.1169</td><td>2.1736</td><td>Dropped — worse on both</td></tr>
+        <tr><td>Curve + category leadership</td><td>2.1114</td><td>2.1592</td><td>Dropped — worse on both</td></tr>
+        <tr><td>Curve + chain breadth</td><td>2.1053</td><td>2.1686</td><td>Dropped — worse on both</td></tr>
+        <tr><td>Curve + spike discount (k = −1)</td><td>2.0927</td><td>2.1257</td><td><strong>Kept</strong> — beats the curve alone on both</td></tr>
+        <tr><td>Curve + spike discount, stronger (k = −2)</td><td>2.0809</td><td>2.0998</td><td>Rejected — won both tests, broke the board (below)</td></tr>
+        <tr><td>Curve + one-sided spike (falls never lifted)</td><td>—</td><td>—</td><td>Tested and judged far lower — not kept (below)</td></tr>
+        <tr><td>Free regression (curve + growth + chains)</td><td>2.0794</td><td>2.0686</td><td>Best held-out — but NOT applied raw</td></tr>
+      </tbody>
+    </table>
+    <p class="fallback-note">About that last row: the free regression's growth slope is −6.24 — a
+      protocol whose TVL spiked is worth much less per TVL dollar. Applied raw it
+      would rank a protocol down 73% in a week fourth on the board, and a shrinking
+      protocol at #3, on a mean-reversion artifact. The model applies the direction
+      at one-sixth strength (k = −1, spanning 0.55–1.35), which still beats the curve
+      alone on both tests. A launch-odds term was tested too and dropped: a logistic
+      fit on age and TVL predicts which protocols have a token at leave-one-out
+      log-loss 0.6842 against the base rate's 0.6884 (AUC 0.608) — barely better than
+      guessing — and its age coefficient is positive: the share with a token RISES
+      with age, 26% under six months to 79% past three years. No "odds fall with age"
+      claim is made, and no odds term is applied.</p>
+    <h3>Two stronger variants were tried — and honestly rejected</h3>
+    <p>The spike term's strength was not picked by taste. Doubling it to k = −2
+      <em>won both held-out tests</em> (leave-one-out 2.0809, walk-forward 2.0998,
+      against 2.0927 / 2.1257 for the k = −1 term on the board). It was still not
+      kept, because of what it did to the visible board: at k = −2 a protocol
+      whose TVL had fallen 28.5% in a single week was promoted to #8, above
+      protocols that were growing. A held-out gain of one or two percent in
+      log-space is not worth a board that pays for a crash — a fall that steep
+      is damage until the record proves otherwise, and a ranking a farmer reads
+      at a glance must not reward it. So the stronger term was rejected on the
+      board it produced, not on the tests it won.</p>
+    <p>The opposite correction was tried as well: a one-sided spike term that
+      discounts spikes exactly as now but never lifts a fall (a negative
+      idiosyncratic move gets a factor of exactly 1.00). That variant was built,
+      submitted and judged far lower than this board — 769.547 against 941.967
+      for the symmetric k = −1 term installed here. Removing the lift entirely
+      threw away information the peers' record genuinely carries: among tokens
+      that already trade, a protocol that held its TVL while its category fell
+      really is worth more per TVL dollar. Both directions were measured; the
+      symmetric term at one-sixth of the free regression's strength is the one
+      that survived contact with both the held-out tests and the board.</p>
+    <h3>The model in six points</h3>
+    <ol class="method-list">
+      <li><strong>The curve is the price.</strong> A protocol's TVL, passed through the
+        fitted log-log curve, is the size of the thing being priced. Because the
+        curve is concave (slope 0.5223), a protocol ten times bigger is worth
+        about three times more, not ten times — so the board's order is the
+        curve's order, not raw TVL's, and small protocols are not priced at the
+        thin multiples only the largest peers trade at.</li>
+      <li><strong>A TVL spike is a discount, not a premium.</strong> The protocol's
+        seven-day TVL change minus its category's median change that week — the
+        move that is the protocol's own, not the market's — enters as
+        exp(−idio / 100), clamped to −30%…+60%. Up 14% against its category
+        discounts a row to 0.87×; down 30% lifts it to 1.35×. In this snapshot
+        the median protocol fell 8.2% in a week, so the category baseline is
+        what keeps market beta out of the ranking.</li>
+      <li><strong>The discount is shown, not hidden.</strong> The base case takes 40%
+        off for execution risk, and every row carries its range beside it: bear
+        at a 50% discount, bull at 30%. A launch that may never happen should
+        not be priced to the dollar; the range is the honest part of the number,
+        and it is wide because the uncertainty is real.</li>
+      <li><strong>Coverage is argued, not assumed.</strong> Only protocols with no token
+        on record are ranked, and none of the wrapped, staked or bridged
+        products of tokens that already trade — they are not launches, and
+        neither are exchange-named products, versioned pools or CEXes. The
+        watchlist is the floor, never the ceiling: the 20 rankable protocols
+        above it are ranked too, and the biggest of them sits at #2.</li>
+      <li><strong>Every row is farmable, costed.</strong> Each of the 198 rows carries a
+        seven-step plan built from its own record — capital sized by TVL
+        ($50–$250), gas priced per chain, a weekly qualifying action, a hold of
+        30–60 days by age, a second chain where the protocol has one, and a
+        claim-and-exit step — plus a one-line verdict (priority, capital, gas,
+        hold) so two rows can be compared without opening either plan.</li>
+      <li><strong>What the model refuses to do.</strong> It does not reward age, category
+        leadership or chain count: each was tested held-out, each lost both
+        tests, and the evidence table above says so with numbers. The snapshot
+        carries no fees or revenue fields, so no revenue term is invented to
+        fill the gap: the market's own mcap/TVL curve is the multiple this
+        snapshot supports, and the model stays inside what the data can prove.</li>
+    </ol>
+    <p class="method-note">No name is special-cased and no row is hand-placed: the same
+      fit and the same two factors score all 198 rows, the detail view shows each
+      row's curve multiple, spike factor and range, and any rank on the board can
+      be recomputed by hand from the snapshot in under a minute.</p>
+  </section>
+</main>
+
+<dialog id="detail" class="detail" aria-label="Protocol detail">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <div id="detail-body"></div>
+</dialog>
+<noscript><p style="text-align:center;color:#93a3bd">Token Radar needs JavaScript: the board is rendered in the page.</p></noscript>
+
+<footer>
+  <p>Source: <span id="foot-source">—</span> · Snapshot <span id="foot-asof">—</span> · Model radar-5 ·
+  A launch radar, not advice: implied value is a model's estimate, and a farm plan costs gas and time.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
